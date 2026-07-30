@@ -154,5 +154,79 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+}
+
+/* --- Roadside utilities --------------------------------------------- */
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility sign-glow {
+  text-shadow:
+    0 0 12px oklch(0.79 0.155 72 / 0.55),
+    0 0 44px oklch(0.79 0.155 72 / 0.28);
+}
+
+@utility night-panel {
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(0.3 0.06 268) 0%, transparent 60%),
+    var(--night);
+  color: var(--night-foreground);
+}
+
+@utility rule-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-border) 0 18px,
+    transparent 18px 32px
+  );
+  height: 2px;
+}
+
+@keyframes arrow-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes bulb-chase {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@layer utilities {
+  .animate-arrow {
+    animation: arrow-nudge 1.8s ease-in-out infinite;
+  }
+  .animate-bulb {
+    animation: bulb-chase 1.4s steps(1, end) infinite;
   }
 }
